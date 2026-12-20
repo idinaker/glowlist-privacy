@@ -12,9 +12,17 @@
             --muted: #cbd5e1;
             --accent: #38bdf8;
             --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --select: #1e4a66;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            color-scheme: dark;
+        }
+        html, body {
+            overflow-x: clip;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font);
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.65;
@@ -28,17 +36,22 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 32px 40px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 25px var(--shadow);
         }
         h1 {
             color: var(--accent);
             margin-top: 0;
             font-size: 2rem;
+            line-height: 1.2;
+            text-wrap: balance;
+            overflow-wrap: break-word;
         }
         h2 {
             color: var(--accent);
             font-size: 1.25rem;
-            margin-top: 28px;
+            margin: 36px 0 12px;
+            line-height: 1.3;
+            text-wrap: balance;
             border-bottom: 1px solid var(--border);
             padding-bottom: 6px;
         }
@@ -56,10 +69,39 @@
         }
         a {
             color: var(--accent);
-            text-decoration: none;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.18em;
+            overflow-wrap: anywhere;
         }
         a:hover {
-            text-decoration: underline;
+            text-decoration-thickness: 2px;
+        }
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+        code {
+            font-family: var(--mono);
+            font-size: 0.85em;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+        ::selection {
+            background: var(--select);
+            color: var(--text);
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 10px;
+            }
+            .container {
+                padding: 24px 18px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
         }
         .meta {
             font-size: 0.9rem;
